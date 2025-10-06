@@ -1,0 +1,46 @@
+[package]
+name = "embedded-stratum"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Portable no_std async Stratum V2 client for embedded and desktop Rust"
+repository = "https://github.com/johnny/embedded-stratum"
+keywords = ["embedded", "stratum", "async", "mining", "no_std"]
+categories = ["embedded", "network-programming"]
+
+[features]
+default = ["alloc", "stratum"]
+alloc = []
+std = ["alloc"]
+embassy-net = ["dep:embassy-net", "dep:embassy-time"]
+embassy-executor = ["dep:embassy-executor"]
+stratum = ["dep:binary_sv2", "dep:common_messages_sv2"]
+
+[dependencies]
+embedded-io-async = "0.6"
+serde = { version = "1", default-features = false, features = ["derive"] }
+heapless = { version = "0.8", optional = true }
+binary_sv2 = { git = "https://github.com/stratum-mining/stratum", rev = "9c65db8295ead993d17bd0a310dc9340f86676f6", package = "binary_sv2", optional = true, default-features = false }
+common_messages_sv2 = { git = "https://github.com/stratum-mining/stratum", rev = "9c65db8295ead993d17bd0a310dc9340f86676f6", package = "common_messages_sv2", optional = true, default-features = false }
+
+[dependencies.embassy-net]
+version = "0.3"
+optional = true
+default-features = false
+
+[dependencies.embassy-time]
+version = "0.2"
+optional = true
+default-features = false
+
+[dependencies.embassy-executor]
+version = "0.9"
+optional = true
+default-features = false
+
+[dev-dependencies]
+futures = "0.3"
+embassy-futures = { version = "0.1" }
+static_cell = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util"] }
+async-channel = "1"
